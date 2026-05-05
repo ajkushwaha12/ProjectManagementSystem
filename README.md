@@ -15,13 +15,13 @@ A simple ASP.NET Core application (MVC with Razor views) for managing products, 
 - .NET 8
 - ASP.NET Core MVC with Razor views
 - Entity Framework Core
-- Plain JavaScript (see `wwwroot/js/Product.js`)
+- Plain JavaScript (see `wwwroot/js/`)
 
 ## Prerequisites
 
 - .NET 8 SDK installed (https://dotnet.microsoft.com)
 - SQL Server / LocalDB (or change connection string to use SQLite/Postgres)
-- Recommended: Visual Studio 2022/2023 with ASP.NET workloads
+- Recommended: Visual Studio 2022 with ASP.NET workloads
 
 ## Getting started (development)
 
