@@ -1,0 +1,317 @@
+﻿@using ProductMangamentSystem.ViewModels
+@model ProductVM
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>AKS Machine Test</title>
+    <!-- slider start -->
+    <!-- slider end -->
+    <link rel="stylesheet" href="~/css/style.css">
+    <!--[if lt IE 9]>
+    <script type="text/javascript" src="html5.js"></script>
+    <![endif]-->
+    <!--[if lt IE 7.]>
+    <script defer type="text/javascript" src="pngfix1.js"></script>
+    <![endif]-->
+    <!-- Menu start --------------->
+    <link href="~/css/quickmenu0.css" rel="stylesheet" type="text/css" media="screen" />
+    <script type="text/javascript" src="~/js/quickmenu0.js"></script>
+    <!-- Menu End --------------->
+</head>
+<body>
+    <header>
+        <div id="wrap">
+            <div class="logo"><img src="~/images/logo.png" border="0"></div>
+            <div class="topmenu">
+                <ul>
+                    <li><a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></li>
+                    <li><a asp-action="ChangePassword" asp-controller="Home">Change Password</a>&nbsp;|</li>
+                    <li><a asp-action="Index" asp-controller="Home"><img src="~/images/logout.png" width="16" height="16" border="0" align="absmiddle">&nbsp;&nbsp;Logout</a></li>
+                </ul>
+                <div class="clear"></div>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+    </header>
+    <nav>
+        <ul id="qm0" class="qmmc">
+            <li><a href="admin.html">Dashboard</a></li>
+
+            <li>
+                <a href="#" class="qmactive">Product</a>
+                <ul>
+                    <li><a asp-area="" asp-controller="Category" asp-action="Index">Add Category</a></li>
+                    <li><a asp-area="" asp-controller="SubCategory" asp-action="Index">Add  Sub Category</a></li>
+
+                    <li><a asp-area="" asp-controller="Product" asp-action="Index">Add Product</a></li>
+                </ul>
+            </li>
+
+            <!--
+            <li><a href="#">CCTV</a>
+                <ul>
+                  <li><a href="product-brand.html">Add Brand</a></li>
+                  <li><a href="cctv.html">Add Product</a></li>
+                </ul>
+            </li> -->
+        </ul>
+    </nav>
+    <form asp-action="Create" asp-controller="Product" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div id="wrap">
+            <div class="clear" style="height:5px;"></div>
+            <div id="wrap2">
+                <h1>Add Product</h1>
+                <br>
+                <input type="hidden" asp-for="Id" />
+                <div class="form-raw">
+                    <div class="form-name">Select Category</div>
+                    <div class="form-txtfld">
+                        <select asp-for="CategoryId">
+                            <option value="">Select Option</option>
+                            @if (Model.Categories != null)
+                            {
+                                foreach (var item in Model.Categories)
+                                {
+                                    <option value="@item.Id"
+                                            selected="@(item.Id == Model.CategoryId)">
+                                        @item.Name
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="clear"></div>
+
+
+                <div class="form-raw">
+                    <div class="form-name">Select Sub Category</div>
+                    <div class="form-txtfld">
+                        <select asp-for="SelectedSubCategoryIds" multiple style="height:100px;">
+                            @if (Model.SubCategories != null)
+                            {
+                                foreach (var item in Model.SubCategories)
+                                {
+                                    <option value="@item.Id"
+                                            selected="@(Model.SelectedSubCategoryIds != null && Model.SelectedSubCategoryIds.Contains(item.Id))">
+                                        @item.Name
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="clear"></div>
+
+
+
+                <div class="form-raw">
+                    <div class="form-name">Product Name</div>
+                    <div class="form-txtfld">
+                        <input type="text" asp-for="Name">
+                    </div>
+                </div>
+
+                <div class="form-name">Product Image1</div>
+                <div class="form-txtfld">
+                    <input type="file" asp-for="Image" />
+                    <div class="form-name"> Image Size ( Width=560px, Height=390px ) (Product page)</div>
+                </div>
+            </div>
+            <div class="form-raw" style="width:100%;">
+                <div class="form-name">Short Description</div>
+                <div class="form-txtfld">
+                    <textarea asp-for="ShortDescription"></textarea>
+                </div>
+            </div>
+
+            <div class="clear"></div>
+            <h1 style="border-bottom: 1px solid #CCC; padding-bottom: 10px; margin: 20px 0 0px 0;">Description</h1>
+            <br>
+           
+    
+            <div id="descContainer">
+
+                @if (Model.Descriptions != null && Model.Descriptions.Any())
+                {
+                    for (int i = 0; i < Model.Descriptions.Count; i++)
+                    {
+                        <div class="form-raw">
+                            <div class="form-name"> &nbsp;</div>
+                            <div class="form-txtfld">
+                                <input name="Descriptions[@i].Title" value="@Model.Descriptions[i].Title" placeholder="Title">
+                            </div>
+                        </div>
+                        <div class="form-raw">
+                            <div class="form-name">&nbsp;</div>
+                            <div class="form-txtfld txtfld50"><input name="Descriptions[@i].Heading" value="@Model.Descriptions[i].Heading" placeholder="heading"></div>
+                            <div class="form-txtfld txtfld50"><input name="Descriptions[@i].Description" value="@Model.Descriptions[i].Description" placeholder="description"></div>
+                            <a href="#"><img src="~/images/delete.gif" alt=""></a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="form-raw">
+                        <div class="form-name"> &nbsp;</div>
+                        <div class="form-txtfld">
+                            <input name="Descriptions[0].Title" placeholder="Title">
+                        </div>
+                    </div>
+                    <div class="form-raw">
+                        <div class="form-name">&nbsp;</div>
+                        <div class="form-txtfld txtfld50"><input name="Descriptions[0].Heading" placeholder="heading"></div>
+                        <div class="form-txtfld txtfld50"><input name="Descriptions[0].Description" placeholder="description"></div>
+                        
+                    </div>
+                    
+                }
+
+            </div>
+            <div class="form-raw">
+                <div class="form-name">&nbsp;</div>
+                <div class="form-txtfld" style="width: 320px; text-align: right;"><a href="javascript:void(0)" onclick="addDesc()">Add More +</a></div>
+            </div>
+
+
+            <div class="clear"></div>
+            <h1 style="border-bottom: 1px solid #CCC; padding-bottom: 10px; margin: 20px 0 0px 0;">Features</h1>
+            <br>
+            <div class="form-raw" style="width:100%;">
+                <div class="form-name">Content</div>
+                <div class="form-txtfld" style="width:780px;">
+                    <textarea asp-for="FeaturesHtml" id="editor" style="width:100%; height:500px;"></textarea>
+                </div>
+            </div>
+            <div class="clear"></div>
+            <h1 style="border-bottom: 1px solid #CCC; padding-bottom: 10px; margin: 20px 0 0px 0;">Upload PDF</h1>
+            <br>
+
+            <div id="pdfContainer">
+
+                @if (Model.Pdfs != null && Model.Pdfs.Any())
+                {
+                    for (int i = 0; i < Model.Pdfs.Count; i++)
+                    {
+                        <div class="form-raw">
+                            <div class="form-name">&nbsp;</div>
+                            <div class="form-txtfld txtfld50">
+                                <input name="Pdfs[@i].Heading" value="@Model.Pdfs[i].Heading">
+                            </div>
+
+                            <div class="form-txtfld txtfld50">
+                                <input type="file" name="Pdfs[@i].File">
+                            </div>
+
+                            <a href="javascript:void(0)" class="remove-row">
+                                <img src="~/images/delete.gif" />
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="form-raw">
+                        <div class="form-name">&nbsp;</div>
+                        <div class="form-txtfld txtfld50"><input name="Pdfs[0].Heading"></div>
+                        <div class="form-txtfld txtfld50"><input type="file" name="Pdfs[0].File"></div>
+                    </div>
+                }
+
+            </div>
+            <div class="form-raw">
+                <div class="form-name">&nbsp;</div>
+                <div class="form-txtfld" style="width: 320px; text-align: right;"><a href="javascript:void(0)" onclick="addPdf()">Add More +</a></div>
+            </div>
+
+
+            <div class="clear"></div>
+            <div class="form-raw">
+                <div class="form-name">Active</div>
+                <div class="form-txtfld">
+                    <input type="checkbox" asp-for="IsActive">
+                </div>
+                <div class="clear"></div>
+            </div>
+            <div class="clear"></div>
+            <div class="form-raw">
+                <div class="form-name">&nbsp;</div>
+                <div class="form-txtfld">
+                    <input type="submit" class="btn" value="Submit">
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="clear">&nbsp;</div>
+    </div>
+    <div id="wrap2">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="admintable">
+            <tr>
+                <th width="53" align="left" valign="middle">Sr.No.</th>
+                <th width="153" align="left" valign="middle">Select Category</th>
+                <th width="71" align="left" valign="middle"> Select Sub Category</th>
+                <th width="71" align="left" valign="middle"> Product Name</th>
+
+                <th width="408" align="left" valign="middle">Short Description</th>
+                <th width=" " align="left" valign="middle">Full Description</th>
+                <th width="49" align="left" valign="middle">Status</th>
+
+                <th width="49" align="left" valign="middle">Edit</th>
+                <th width="61" align="left" valign="middle">Remove</th>
+            </tr>
+           
+            @if (Model.Products != null && Model.Products.Any())
+            {
+                int i = 1;
+
+                foreach (var item in Model.Products)
+                {
+                    <tr>
+                        <td align="left" valign="top">@i</td>
+                        <td align="left" valign="top">@item.CategoryId</td>
+                        <td align="left" valign="top">--multiple--</td>
+                        <td align="left" valign="top">@item.Name</td>
+                        <td align="left" valign="top">@item.ShortDescription</td>
+                        <td align="left" valign="top">@Html.Raw(item.FeaturesHtml ?? "")</td>
+                        <td align="left" valign="top">@(item.IsActive ? "Active" : "Inactive")</td>
+
+                        <td align="left" valign="top">
+                            <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        </td>
+
+                        <td align="center" valign="top">
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post"
+                                  onsubmit="return confirm('Are you sure?')">
+                                <button type="submit" style="border:none;background:none;">
+                                    <img src="~/images/icon-bin.jpg" width="25" />
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    i++;
+                }
+            }
+
+        </table>
+        <div class="clear">&nbsp;</div>
+    </div>
+    <div class="clear"></div>
+    <footer>
+        <footer class="whitefoter">
+            <div class="whitefooter-cont">
+                <div style="float:left;">Copyright © AKS Machine Test. All Rights Reserved.</div>
+                <a href="https://www.akswebsoft.com/" target="_blank" style="float:right;"> <img src="images/akslogo.png" alt="AKS Websoft Consulting Pvt. Ltd." title="AKS Websoft Consulting Pvt. Ltd."></a>
+                <div class="clear"></div>
+            </div>
+        </footer>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/product.js"></script>
+</body>
+</html>

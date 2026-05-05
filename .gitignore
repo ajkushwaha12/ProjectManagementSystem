@@ -1,0 +1,90 @@
+# Visual Studio / .NET Core / Rider / VSCode common ignores
+
+## Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build outputs
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+artifacts/
+
+## Visual Studio Code
+.vscode/
+
+## Rider
+.idea/
+*.sln.iml
+
+## NuGet
+*.nupkg
+**/packages/
+
+## DotNet
+project.lock.json
+project.fragment.lock.json
+*.pidb
+*.svclog
+
+## Entity Framework, local DB and user secrets
+*.mdf
+*.ldf
+*.sqlite
+*.db
+secrets.json
+appsettings.*.Local.json
+appsettings.Local.json
+
+## Test results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+## Logs
+*.log
+logs/
+
+## Package managers / node
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+## Rider / ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+.idea/
+
+## OS generated files
+.DS_Store
+Thumbs.db
+
+## Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+## IDE/editor folders
+.vscode/
+.vs/
+
+## Publish / deploy artifacts
+*.Publish.xml
+
+## Certificates
+*.pfx
+*.key
+
+## Locks
+*.lock
+
+# End of file
